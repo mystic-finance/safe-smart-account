@@ -107,13 +107,25 @@ const userConfig: HardhatUserConfig = {
             ...sharedNetworkConfig,
             url: "https://mainnet.era.zksync.io",
         },
+        plume: {
+            ...sharedNetworkConfig,
+            url: process.env.PLUME_URL ?? "https://rpc.plume.org",
+        },
+        flare: {
+            ...sharedNetworkConfig,
+            url: process.env.FLARE_URL ?? "https://flare-api.flare.network/ext/C/rpc",
+        },
+        citrea: {
+            ...sharedNetworkConfig,
+            url: process.env.CITREA_URL ?? "https://rpc.mainnet.citrea.xyz",
+        },
         ...(NODE_URL
             ? {
-                  custom: {
-                      ...sharedNetworkConfig,
-                      url: NODE_URL,
-                  },
-              }
+                custom: {
+                    ...sharedNetworkConfig,
+                    url: NODE_URL,
+                },
+            }
             : {}),
     },
     deterministicDeployment,
