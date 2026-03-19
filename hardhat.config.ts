@@ -136,7 +136,39 @@ const userConfig: HardhatUserConfig = {
         timeout: 2000000,
     },
     etherscan: {
-        apiKey: ETHERSCAN_API_KEY,
+        apiKey: {
+            mainnet: ETHERSCAN_API_KEY ?? "",
+            sepolia: ETHERSCAN_API_KEY ?? "",
+            plume: "abc",
+            flare: "abc",
+            citrea: "abc",
+        },
+        customChains: [
+            {
+                network: "plume",
+                chainId: 98866,
+                urls: {
+                    apiURL: "https://explorer.plume.org/api",
+                    browserURL: "https://explorer.plume.org",
+                },
+            },
+            {
+                network: "flare",
+                chainId: 14,
+                urls: {
+                    apiURL: "https://flare-explorer.flare.network/api",
+                    browserURL: "https://flare-explorer.flare.network",
+                },
+            },
+            {
+                network: "citrea",
+                chainId: 4114,
+                urls: {
+                    apiURL: "https://explorer.mainnet.citrea.xyz/api",
+                    browserURL: "https://explorer.mainnet.citrea.xyz",
+                },
+            },
+        ],
     },
     gasReporter: {
         enabled: HARDHAT_ENABLE_GAS_REPORTER === "1",
